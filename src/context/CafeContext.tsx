@@ -224,9 +224,7 @@ function loadDemoStateFromStorage(): DemoState {
 
 export function CafeProvider({ children }: { children: React.ReactNode }) {
   const [route, setRoute] = useState<AppRoute>(() => parseRouteFromLocation());
-  const [qrBaseUrl, setQrBaseUrl] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.origin : ''
-  );
+
 
   // Demo Mode state (isolated from production Firestore)
   const [demoMode, setDemoMode] = useState<boolean>(() => loadInitialDemoMode());
@@ -254,10 +252,25 @@ export function CafeProvider({ children }: { children: React.ReactNode }) {
   const [loadingTrackedOrder, setLoadingTrackedOrder] = useState(false);
   const [staffList, setStaffList] = useState<StaffUser[]>([]);
 
-  // Table selection
   const [selectedTableId, setSelectedTableId] = useState<string | null>(() =>
     parseTableParamFromLocation()
   );
+
+  const effectiveSettings = demoMode ? demoState.settings : settings;
+
+  const qrBaseUrl = useMemo(() => {
+    if (
+      effectiveSettings.appUrl &&
+      typeof effectiveSettings.appUrl === 'string' &&
+      effectiveSettings.appUrl.startsWith('http')
+    ) {
+      return effectiveSettings.appUrl.replace(/\/+$/, '');
+    }
+    if (typeof window !== 'undefined' && window.location.origin) {
+      return window.location.origin;
+    }
+    return '';
+  }, [effectiveSettings.appUrl]);
 
   // Cart (persisted in localStorage for refresh durability)
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -394,29 +407,7 @@ export function CafeProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  // Keep QR base URL synced to the live browser origin when served via HTTPS;
-  // only fall back to server APP_URL when running locally on localhost.
-  useEffect(() => {
-    const isLocal =
-      typeof window !== 'undefined' &&
-      (window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1');
-    if (!isLocal) return;
-    fetch('/api/config')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (
-          data?.appUrl &&
-          typeof data.appUrl === 'string' &&
-          data.appUrl.startsWith('http')
-        ) {
-          setQrBaseUrl(data.appUrl.replace(/\/+$/, ''));
-        }
-      })
-      .catch(() => {
-        // Fallback stays window.location.origin
-      });
-  }, []);
+
 
   useEffect(() => {
     try {
@@ -574,7 +565,6 @@ export function CafeProvider({ children }: { children: React.ReactNode }) {
   const effectiveCategories = demoMode ? demoState.categories : categories;
   const effectiveProducts = demoMode ? demoState.products : products;
   const effectiveTables = demoMode ? demoState.tables : tables;
-  const effectiveSettings = demoMode ? demoState.settings : settings;
   const effectiveStaffOrders = demoMode ? demoState.orders : staffOrders;
   const effectiveStaffList = demoMode ? demoState.staffList : staffList;
   const effectiveLoadingCatalog = demoMode ? false : loadingCatalog;

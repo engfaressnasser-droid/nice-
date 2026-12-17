@@ -341,6 +341,7 @@ export async function saveSettingsInFirestore(
         allowManualTableSelection: Boolean(settings.allowManualTableSelection),
         serviceFeePercent: Math.max(0, Math.min(30, Number(settings.serviceFeePercent) || 0)),
         acceptingOrders: Boolean(settings.acceptingOrders),
+        appUrl: (settings.appUrl || '').trim().slice(0, 300),
         updatedAt: serverTimestamp(),
       },
       { merge: true }

@@ -25,6 +25,7 @@ export const DEFAULT_SETTINGS: CafeSettings = {
   allowManualTableSelection: false,
   serviceFeePercent: 0,
   acceptingOrders: true,
+  appUrl: '',
 };
 
 export const SEED_CATEGORIES: Category[] = [

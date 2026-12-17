@@ -1577,6 +1577,21 @@ function SettingsAndStaffTab({
           />
         </div>
         <div>
+          <label className="block text-xs font-bold mb-1">
+            رابط التطبيق الأساسي (للـ QR Codes)
+          </label>
+          <input
+            type="text"
+            placeholder={typeof window !== 'undefined' ? window.location.origin : ''}
+            value={form.appUrl || ''}
+            onChange={(e) => setForm({ ...form, appUrl: e.target.value })}
+            className="w-full px-3 py-2 rounded-xl border border-[#E5DACB] text-xs font-mono"
+          />
+          <p className="text-[11px] text-[#6A5243] mt-1">
+            اتركه فارغاً ليتم استخدام رابط المتصفح الحالي تلقائياً لتجنب مشاكل 404.
+          </p>
+        </div>
+        <div>
           <label className="block text-xs font-bold mb-1">رسوم الخدمة (%)</label>
           <input
             type="number"

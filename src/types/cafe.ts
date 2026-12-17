@@ -111,6 +111,7 @@ export interface CafeSettings {
   allowManualTableSelection: boolean;
   serviceFeePercent: number;
   acceptingOrders: boolean;
+  appUrl?: string;
   updatedAt?: unknown;
 }
 
