@@ -1233,7 +1233,7 @@ function TablesManagerTab({
                 {tableUrl}
               </p>
 
-              <div className="flex items-center gap-2 pt-1 no-print">
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1 no-print">
                 <button
                   type="button"
                   onClick={() => handleDownloadBrandedQr(table)}
@@ -1243,10 +1243,12 @@ function TablesManagerTab({
                   <span>تحميل QR (PNG)</span>
                 </button>
                 <a
-                  href={`/menu?table=${encodeURIComponent(table.id)}`}
-                  className="px-3.5 py-2 rounded-xl border border-[#E5DACB] text-xs font-bold text-[#2B1B12] hover:bg-[#F3ECE1]"
+                  href={tableUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#B87333] text-white text-xs font-bold hover:bg-[#9E6026] cursor-pointer"
                 >
-                  فتح القائمة
+                  <span>اختبار القائمة (طاولة {table.tableNumber})</span>
                 </a>
               </div>
             </div>

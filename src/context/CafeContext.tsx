@@ -267,9 +267,15 @@ export function CafeProvider({ children }: { children: React.ReactNode }) {
       return effectiveSettings.appUrl.replace(/\/+$/, '');
     }
     if (typeof window !== 'undefined' && window.location.origin) {
+      if (
+        window.location.origin.includes('localhost') ||
+        window.location.origin.includes('127.0.0.1')
+      ) {
+        return 'https://nicemert.vercel.app';
+      }
       return window.location.origin;
     }
-    return '';
+    return 'https://nicemert.vercel.app';
   }, [effectiveSettings.appUrl]);
 
   // Cart (persisted in localStorage for refresh durability)

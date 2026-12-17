@@ -267,7 +267,7 @@ export function parseTableIdentifierFromUrl(
 
 export function buildTableQrUrl(baseOrigin: string, tableId: string): string {
   const cleanOrigin = baseOrigin.replace(/\/+$/, '');
-  return `${cleanOrigin}/menu?table=${encodeURIComponent(tableId)}`;
+  return `${cleanOrigin}/menu?tableId=${encodeURIComponent(tableId)}`;
 }
 
 export function sortOrdersForCashier(orders: Order[]): Order[] {

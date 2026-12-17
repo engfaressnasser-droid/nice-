@@ -25,7 +25,7 @@ export const DEFAULT_SETTINGS: CafeSettings = {
   allowManualTableSelection: false,
   serviceFeePercent: 0,
   acceptingOrders: true,
-  appUrl: '',
+  appUrl: 'https://nicemert.vercel.app',
 };
 
 export const SEED_CATEGORIES: Category[] = [
