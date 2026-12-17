@@ -1,0 +1,6 @@
+{
+  "name": "NICE MART — نايس مارت كافيه",
+  "description": "نظام طلب وإدارة متكامل لكافيه نايس مارت في السويس، مصر — قائمة تفاعلية عبر QR، سلة طلبات، متابعة فورية، ولوحة الموظفين والإدارة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

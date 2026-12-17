@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "Category": {
+      "title": "Category",
+      "description": "Menu category for organizing cafe drinks and food items",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "nameAr", "nameEn", "slug", "sortOrder", "active"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Cafe menu item with EGP pricing, sizes, and extras",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "nameAr": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "descriptionAr": { "type": "string", "maxLength": 400 },
+        "price": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "specialOfferLabel": { "type": "string", "maxLength": 40 },
+        "sizes": { "type": "array" },
+        "extras": { "type": "array" },
+        "archived": { "type": "boolean" }
+      },
+      "required": ["id", "categoryId", "nameAr", "price", "available", "featured", "sizes", "extras"]
+    },
+    "Table": {
+      "title": "Table",
+      "description": "Cafe dining table linked to QR code ordering",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "tableNumber": { "type": "number" },
+        "labelAr": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "seats": { "type": "number" },
+        "zoneAr": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" }
+      },
+      "required": ["id", "tableNumber", "labelAr", "seats", "active"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order placed from a cafe table with immutable item snapshots",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "trackingToken": { "type": "string", "minLength": 24, "maxLength": 128 },
+        "tableId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_-]+$" },
+        "tableNumber": { "type": "number" },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "customerNotes": { "type": "string", "maxLength": 240 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "serviceFee": { "type": "number" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "preparing", "ready", "delivered", "cancelled"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "paid"]
+        },
+        "cancelReason": { "type": "string", "maxLength": 200 },
+        "acceptedBy": { "type": "string", "maxLength": 100 },
+        "paidBy": { "type": "string", "maxLength": 100 },
+        "paidAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "trackingToken", "tableId", "tableNumber", "items", "subtotal", "serviceFee", "total", "status", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile with strict non-elevated role default",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["customer", "staff", "admin"] }
+      },
+      "required": ["uid", "email", "displayName", "role"]
+    },
+    "StaffAccess": {
+      "title": "StaffAccess",
+      "description": "Admin-managed allowlist of staff and admin emails",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "role": { "type": "string", "enum": ["staff", "admin"] },
+        "active": { "type": "boolean" }
+      },
+      "required": ["email", "displayName", "role", "active"]
+    },
+    "CafeSettings": {
+      "title": "CafeSettings",
+      "description": "Global cafe operational settings managed by administrators",
+      "type": "object",
+      "properties": {
+        "cafeNameAr": { "type": "string", "maxLength": 100 },
+        "cafeNameEn": { "type": "string", "maxLength": 100 },
+        "branchLocationAr": { "type": "string", "maxLength": 160 },
+        "allowManualTableSelection": { "type": "boolean" },
+        "serviceFeePercent": { "type": "number" },
+        "acceptingOrders": { "type": "boolean" }
+      },
+      "required": ["cafeNameAr", "cafeNameEn", "allowManualTableSelection", "serviceFeePercent", "acceptingOrders"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Cafe menu categories"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Cafe menu products"
+    },
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/Table" },
+      "description": "Cafe tables and QR configurations"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer table orders and live status updates"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profiles"
+    },
+    "/staff_access/{emailKey}": {
+      "schema": { "$ref": "#/entities/StaffAccess" },
+      "description": "Authorized staff and admin email permissions"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/CafeSettings" },
+      "description": "Cafe settings and seed sentinel"
+    }
+  }
+}
