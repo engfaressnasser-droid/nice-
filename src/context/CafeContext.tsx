@@ -262,18 +262,9 @@ export function CafeProvider({ children }: { children: React.ReactNode }) {
     if (
       effectiveSettings.appUrl &&
       typeof effectiveSettings.appUrl === 'string' &&
-      effectiveSettings.appUrl.startsWith('http')
+      effectiveSettings.appUrl.trim().startsWith('http')
     ) {
-      return effectiveSettings.appUrl.replace(/\/+$/, '');
-    }
-    if (typeof window !== 'undefined' && window.location.origin) {
-      if (
-        window.location.origin.includes('localhost') ||
-        window.location.origin.includes('127.0.0.1')
-      ) {
-        return 'https://nicemert.vercel.app';
-      }
-      return window.location.origin;
+      return effectiveSettings.appUrl.trim().replace(/\/+$/, '');
     }
     return 'https://nicemert.vercel.app';
   }, [effectiveSettings.appUrl]);

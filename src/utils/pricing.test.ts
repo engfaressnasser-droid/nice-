@@ -160,7 +160,7 @@ test('table ID formatting and QR URL generation follow TABLE_05 /menu convention
   assert.equal(id, 'TABLE_05');
   assert.equal(
     buildTableQrUrl('https://nicemart.example.com/', id),
-    'https://nicemart.example.com/menu?tableId=TABLE_05'
+    'https://nicemart.example.com/menu?table=TABLE_05'
   );
 });
 
